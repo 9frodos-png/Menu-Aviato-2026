@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviato Café — Flight Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  html{scroll-behavior:smooth}
+  :root{
+    --navy:#16263B; --navy2:#20395B; --navyd:#0E1B2C;
+    --cream:#F4EFE3; --cream2:#EBE3D1; --paper:#F7F2E7;
+    --sky1:#D6EAF4; --sky2:#A8CFE8; --sky3:#7DB4DD; --sky4:#5C98C9;
+    --gold:#C7A24E; --gold2:#E0C079; --golddk:#9C7A33;
+    --ink:#172230; --muted:#5E6B7A; --line:#C9D6E0;
+    --cof1:#5A3A22;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0a121d}
+  body{font-family:'Jost',system-ui,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center;padding:40px 16px 60px;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+
+  .poster{
+    width:1360px;max-width:100%;background:var(--paper);position:relative;overflow:hidden;
+    box-shadow:0 50px 120px rgba(0,0,0,.6);
+    --u:1;
+  }
+
+  /* ============ TOP COCKPIT BANNER ============ */
+  .cockpit{position:relative;height:300px;background:linear-gradient(180deg,#0E1B2C,#16263B);overflow:hidden}
+  .cockpit .sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 100%)}
+  .cloud{position:absolute;background:rgba(255,255,255,.85);border-radius:50px;filter:blur(.4px)}
+  .frame{position:absolute;background:linear-gradient(180deg,#1b2a3d,#0d1825);pointer-events:none}
+  .frame.left{top:0;left:0;width:150px;height:100%;clip-path:polygon(0 0,100% 0,55% 100%,0 100%)}
+  .frame.right{top:0;right:0;width:150px;height:100%;clip-path:polygon(0 0,100% 0,100% 100%,45% 100%)}
+  .frame.top{top:0;left:0;width:100%;height:40px}
+  .strut{position:absolute;top:0;width:14px;height:100%;background:linear-gradient(90deg,#0d1825,#22344a,#0d1825)}
+  .dash{position:absolute;left:0;bottom:0;width:100%;height:60px;background:linear-gradient(180deg,#11202f,#0a141f);border-top:2px solid #25384f}
+
+  /* ============ MASTHEAD ============ */
+  .masthead{position:relative;margin-top:-86px;text-align:center;padding:0 40px 6px;z-index:5}
+  .badge-flight{position:absolute;top:-58px;right:48px;width:120px;height:120px;border:2px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,239,227,.92);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .badge-flight .ring{position:absolute;inset:8px;border:1px dashed var(--golddk);border-radius:50%}
+  .badge-flight .t{font-size:8px;letter-spacing:.26em;color:var(--golddk);font-weight:600}
+  .badge-flight .big{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:800;font-size:30px;color:var(--navy);line-height:1}
+  .badge-flight .s{font-size:8px;letter-spacing:.22em;color:var(--golddk);font-weight:500;margin-top:2px}
+
+  .crestwrap{display:inline-block}
+  .eyebrow{font-weight:600;letter-spacing:.46em;font-size:12px;color:var(--gold2);text-transform:uppercase;padding-left:.46em;margin-bottom:2px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .wordmark{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:900;font-size:104px;line-height:.82;color:var(--navy);letter-spacing:1px}
+  .subword{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:2px}
+  .subword .l{height:2px;width:90px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .subword .r{height:2px;width:90px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .subword .w{font-weight:700;letter-spacing:.66em;font-size:26px;color:var(--golddk);padding-left:.66em}
+  .tagline{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-style:italic;font-size:23px;color:var(--muted);margin-top:14px}
+
+  /* ============ BODY ============ */
+  .body{padding:26px 48px 0}
+  .secbar{display:flex;align-items:center;gap:18px;margin:30px 0 6px}
+  .pill{background:var(--navy);color:var(--cream);padding:9px 22px 9px 18px;display:flex;align-items:center;gap:11px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+  .pill .ic{color:var(--gold2);font-size:17px}
+  .pill .nm{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;font-size:21px;letter-spacing:.02em}
+  .secsub{font-weight:500;letter-spacing:.28em;font-size:11px;color:var(--golddk);text-transform:uppercase}
+  .secline{flex:1;height:2px;background:linear-gradient(90deg,var(--gold) 0%,rgba(199,162,78,.15) 100%)}
+
+  .row5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:18px}
+  .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:18px}
+  .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:18px}
+  .row2{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:14px}
+
+  .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .art{height:128px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+  .art svg{height:100%;width:auto;filter:drop-shadow(0 10px 12px rgba(20,30,45,.18))}
+  .nm2{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;font-size:16px;color:var(--ink);letter-spacing:.01em;text-transform:uppercase}
+  .nm2 .u{display:block;width:30px;height:2px;background:var(--gold);margin:6px auto 7px}
+  .ds{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-size:15px;font-style:italic;color:var(--muted);line-height:1.3;max-width:210px}
+  .badge{display:inline-block;margin-top:7px;font-size:8.5px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;color:var(--golddk);border:1px solid var(--gold);border-radius:20px;padding:3px 11px}
+
+  /* CLOUD SERIES sky panel */
+  .skypanel{background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%,var(--sky3));border-radius:6px;padding:8px 26px 26px;margin-top:14px;position:relative;overflow:hidden;border:1px solid #bcd8ec}
+  .skypanel .pc{position:absolute;background:rgba(255,255,255,.7);border-radius:40px}
+  .skypanel .secbar{margin-top:18px}
+  .skypanel .pill{background:#fff}
+  .skypanel .pill .nm{color:var(--navy)}
+  .skypanel .pill .ic{color:var(--sky4)}
+  .skypanel .secsub{color:#2c5f86}
+  .skypanel .ds{color:#274a63}
+  .skypanel .secline{background:linear-gradient(90deg,#fff,rgba(255,255,255,.1))}
+
+  /* HIGH ALTITUDE dark panel */
+  .darkpanel{background:radial-gradient(120% 90% at 82% 0%,rgba(199,162,78,.22),transparent 55%),linear-gradient(160deg,var(--navy2),var(--navyd));color:var(--cream);border-radius:6px;padding:10px 40px 30px;margin-top:20px;position:relative;border:1px solid var(--golddk)}
+  .darkpanel::after{content:"";position:absolute;inset:7px;border:1px solid rgba(199,162,78,.3);border-radius:3px;pointer-events:none}
+  .darkpanel .pill{background:var(--gold);color:var(--navyd)}
+  .darkpanel .pill .ic{color:var(--navyd)}
+  .darkpanel .pill .nm{color:var(--navyd)}
+  .darkpanel .secsub{color:var(--gold2)}
+  .darkpanel .secline{background:linear-gradient(90deg,var(--gold),transparent)}
+  .darkpanel .nm2{color:#F6EFDD}
+  .darkpanel .ds{color:#CFC2A1}
+  .darkpanel .star{position:absolute;color:rgba(224,192,121,.5);font-size:11px}
+
+  /* ============ BOARDING PASS + INFO ============ */
+  .midgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;margin-top:30px}
+  .pass{display:grid;grid-template-columns:1fr 150px;border:1.5px solid var(--golddk);background:linear-gradient(180deg,#FBF7EC,#EFE6D1)}
+  .pass .m{padding:18px 22px}
+  .pass .ttl{font-weight:700;letter-spacing:.28em;font-size:11px;color:var(--golddk);text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .pass .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+  .pass .pl{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--golddk);font-weight:600}
+  .pass .pv{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;font-size:16px;color:var(--navy)}
+  .pass .bc{height:30px;margin-top:14px;background:repeating-linear-gradient(90deg,#EFE6D1 0 1px,#16263B 1px 3px,#EFE6D1 3px 4px,#16263B 4px 7px)}
+  .pass .stub{background:linear-gradient(180deg,#20395B,#0E1B2C);color:var(--cream);border-left:2px dashed var(--golddk);padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+  .pass .stub .pl{color:var(--gold2)} .pass .stub .pv{color:#F6EFDD}
+  .pass .stub .seat{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:800;font-size:34px;color:#fff;line-height:1}
+
+  .howto{border:1.5px solid var(--line);background:#fff;padding:16px 18px}
+  .howto h4{font-weight:700;letter-spacing:.24em;font-size:10px;text-transform:uppercase;color:var(--navy);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+  .howto h4 .ic{color:var(--golddk)}
+  .step{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+  .step .n{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700;color:#fff;background:var(--gold);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex:none}
+  .step .x{font-size:13px;color:var(--muted)} .step .x b{color:var(--ink);font-weight:600;display:block;font-size:12px;letter-spacing:.02em}
+
+  /* ============ CABIN CLASS / PROMISE ============ */
+  .stripe{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:26px}
+  .sizes{border:1.5px solid var(--line);background:#fff;padding:16px 18px}
+  .sizes h4,.promisebx h4{font-weight:700;letter-spacing:.24em;font-size:10px;text-transform:uppercase;color:var(--navy);margin-bottom:12px;display:flex;gap:8px;align-items:center}
+  .sizes h4 .ic,.promisebx h4 .ic{color:var(--golddk)}
+  .scards{display:flex;gap:14px}
+  .sc{flex:1;text-align:center;border:1px solid var(--line);padding:12px 6px;background:var(--paper)}
+  .sc svg{height:34px;margin-bottom:6px}
+  .sc .c{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:800;font-size:18px;color:var(--navy)}
+  .sc .l{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--golddk);font-weight:600;margin-top:3px}
+  .promisebx{border:1.5px solid var(--line);background:#fff;padding:16px 18px;display:flex;flex-direction:column;justify-content:center}
+  .promisebx .p{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-style:italic;font-size:19px;color:var(--muted);line-height:1.4}
+
+  /* ============ FOOTER ============ */
+  .footer{position:relative;margin-top:30px;background:linear-gradient(160deg,var(--navy2),var(--navyd));color:var(--cream);padding:30px 48px 34px;overflow:hidden}
+  .footcols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;position:relative;z-index:3}
+  .fc .l{font-weight:600;letter-spacing:.22em;font-size:10px;text-transform:uppercase;color:var(--gold2);margin-bottom:7px;display:flex;gap:8px;align-items:center}
+  .fc .t{font-family:'Cormorant Garamond',Garamond,Georgia,serif;font-style:italic;font-size:16px;color:#E7DEC7;line-height:1.45}
+  .fc .t b{font-style:normal;font-family:'Jost',system-ui,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:400;color:#fff;letter-spacing:.02em}
+  .window{position:absolute;right:36px;top:50%;transform:translateY(-50%);width:150px;height:200px;z-index:2;opacity:.95}
+  .signoff{text-align:center;margin-top:26px;position:relative;z-index:3}
+  .signoff .b{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:25px;color:#fff}
+  .signoff .s{letter-spacing:.34em;font-size:9px;text-transform:uppercase;color:var(--gold2);margin-top:7px;padding-left:.34em}
+
+  @media(max-width:900px){
+    .poster{width:100%}
+    .wordmark{font-size:64px}
+    .row5,.row4{grid-template-columns:repeat(2,1fr)}
+    .row3,.row2,.midgrid,.stripe,.footcols{grid-template-columns:1fr}
+    .badge-flight{display:none}
+    .window{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ============ COCKPIT BANNER ============ -->
+  <div class="cockpit">
+    <div class="sky"></div>
+    <div class="cloud" style="width:160px;height:42px;top:70px;left:280px;opacity:.9"></div>
+    <div class="cloud" style="width:120px;height:34px;top:120px;left:520px;opacity:.7"></div>
+    <div class="cloud" style="width:200px;height:48px;top:90px;right:300px;opacity:.85"></div>
+    <div class="cloud" style="width:90px;height:26px;top:150px;right:520px;opacity:.6"></div>
+    <!-- distant plane -->
+    <svg style="position:absolute;top:64px;right:360px" width="60" height="26" viewBox="0 0 60 26" fill="#27425f"><path d="M2 14l20-2 14-10 4 1-7 11 14-1 4-3 3 1-5 7 5 6-3 1-6-4-14 2 6 10-4 1-13-11-20-2z"/></svg>
+    <!-- dotted flight path -->
+    <svg style="position:absolute;top:50px;left:120px" width="420" height="120" fill="none"><path d="M5 100 Q 180 10 410 30" stroke="#2c4a68" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
+    <div class="frame left"></div>
+    <div class="frame right"></div>
+    <div class="frame top"></div>
+    <div class="strut" style="left:50%;transform:translateX(-50%)"></div>
+    <div class="dash"></div>
+  </div>
+
+  <!-- ============ MASTHEAD ============ -->
+  <div class="masthead">
+    <div class="badge-flight">
+      <div class="ring"></div>
+      <div class="t">GOOD COFFEE</div>
+      <div class="big">A12</div>
+      <div class="s">GOOD ALTITUDE</div>
+    </div>
+    <div class="crestwrap">
+      <div class="eyebrow">Good Coffee · Good Altitude</div>
+      <svg width="104" height="104" viewBox="0 0 100 100" fill="none" style="display:block;margin:0 auto 4px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))">
+        <circle cx="50" cy="50" r="47" stroke="#9C7A33" stroke-width="1.5"/>
+        <circle cx="50" cy="50" r="40" stroke="#C7A24E" stroke-width="2.6"/>
+        <circle cx="50" cy="50" r="33" fill="#16263B"/>
+        <path d="M50 42c-8-6-19-8-30-6 8 1 13 4 18 9-7-3-14-3-21 0 9 0 16 2 22 7" stroke="#E0C079" stroke-width="1.6" fill="none"/>
+        <path d="M50 42c8-6 19-8 30-6-8 1-13 4-18 9 7-3 14-3 21 0-9 0-16 2-22 7" stroke="#E0C079" stroke-width="1.6" fill="none"/>
+        <path d="M39 47h22l-2.4 10a8.6 8.6 0 0 1-8.6 7 8.6 8.6 0 0 1-8.6-7L39 47z" fill="#F4EFE3"/>
+        <path d="M61 49.5c4.5 0 5.5 7 0 7.5" stroke="#F4EFE3" stroke-width="1.8" fill="none"/>
+        <path d="M46 44c-1.2-2.4 1-3.4 0-5.6M51 44c-1.2-2.4 1-3.4 0-5.6" stroke="#E0C079" stroke-width="1.4" fill="none"/>
+        <path d="M50 16l2.8 5.6 5.6 1.7-5.6 1.7L50 31l-2.8-5.6-5.6-1.7 5.6-1.7L50 16z" fill="#E0C079"/>
+      </svg>
+      <div class="wordmark">Aviato</div>
+      <div class="subword"><span class="l"></span><span class="w">CAFÉ</span><span class="r"></span></div>
+      <div class="tagline">“ Take your coffee to new heights ”</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- ============ SIGNATURE FLIGHT ============ -->
+    <div class="secbar">
+      <div class="pill"><span class="ic">✈</span><span class="nm">Signature Flight</span></div>
+      <span class="secsub">Our Signature Coffee</span>
+      <span class="secline"></span>
+    </div>
+    <div class="row5">
+      <!-- Captain's Latte : hot mug w/ latte art -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 90 110">
+          <ellipse cx="42" cy="104" rx="30" ry="5" fill="rgba(20,30,45,.12)"/>
+          <path d="M16 46h52v30a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14V46z" fill="#1B2A40"/>
+          <path d="M16 46h52v8H16z" fill="#24395a"/>
+          <path d="M68 52h8a11 11 0 0 1 0 22h-8" fill="none" stroke="#1B2A40" stroke-width="6"/>
+          <ellipse cx="42" cy="48" rx="26" ry="7" fill="#E9D8BE"/>
+          <ellipse cx="42" cy="47" rx="20" ry="5" fill="#C49A6C"/>
+          <path d="M42 43c4 2 4 7 0 9-4-2-4-7 0-9z" fill="#fff" opacity=".85"/>
+          <path d="M37 56c2 2 8 2 10 0" stroke="#fff" stroke-width="1.4" fill="none" opacity=".7"/>
+          <path d="M38 64v6M46 64v6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        </svg></div>
+        <div class="nm2">Captain’s Latte<span class="u"></span></div>
+        <div class="ds">Creamy latte, rich espresso and silky steamed milk.</div>
+        <span class="badge">House Favourite</span>
+      </div>
+      <!-- Autopilot : black coffee mug -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 90 110">
+          <ellipse cx="42" cy="104" rx="30" ry="5" fill="rgba(20,30,45,.12)"/>
+          <path d="M16 46h52v30a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14V46z" fill="#1B2A40"/>
+          <path d="M16 46h52v8H16z" fill="#24395a"/>
+          <path d="M68 52h8a11 11 0 0 1 0 22h-8" fill="none" stroke="#1B2A40" stroke-width="6"/>
+          <ellipse cx="42" cy="48" rx="26" ry="7" fill="#3A2417"/>
+          <ellipse cx="42" cy="47" rx="20" ry="5" fill="#23150c"/>
+          <path d="M34 34c-2-4 2-6 0-10M42 34c-2-4 2-6 0-10M50 34c-2-4 2-6 0-10" stroke="#cdd8e0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+        </svg></div>
+        <div class="nm2">Autopilot Coffee<span class="u"></span></div>
+        <div class="ds">Classic americano — simple, clean and quietly strong.</div>
+      </div>
+      <!-- Final Approach : iced kopi susu gula aren -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 80 120">
+          <ellipse cx="40" cy="114" rx="26" ry="4.5" fill="rgba(20,30,45,.12)"/>
+          <path d="M18 30h44l-5 78a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7L18 30z" fill="#cfe0ec" opacity=".5"/>
+          <path d="M20 56h40l-3.5 52a8 8 0 0 1-8 7H31.5a8 8 0 0 1-8-7L20 56z" fill="#C9A56A"/>
+          <path d="M20 56h40l-1.5 22H21.5L20 56z" fill="#EFE0C9"/>
+          <path d="M21.5 96h37l-1 12a8 8 0 0 1-8 7H30.5a8 8 0 0 1-8-7l-1-12z" fill="#6E4A2C"/>
+          <rect x="46" y="14" width="6" height="60" rx="3" fill="#9c2a35" transform="rotate(12 49 44)"/>
+          <ellipse cx="35" cy="40" rx="6" ry="4" fill="#fff" opacity=".5"/>
+          <ellipse cx="48" cy="64" rx="5" ry="3.5" fill="#fff" opacity=".4"/>
+        </svg></div>
+        <div class="nm2">Final Approach<span class="u"></span></div>
+        <div class="ds">Es kopi susu with rich palm-sugar gula aren.</div>
+      </div>
+      <!-- Jetstream Cold Brew : tall dark glass -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 80 120">
+          <ellipse cx="40" cy="114" rx="26" ry="4.5" fill="rgba(20,30,45,.12)"/>
+          <path d="M19 22h42l-4 86a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7L19 22z" fill="#b9d2e4" opacity=".45"/>
+          <path d="M21 40h38l-3.3 68a8 8 0 0 1-8 7H32.3a8 8 0 0 1-8-7L21 40z" fill="#2A180E"/>
+          <path d="M21 40h38l-.5 10H21.5L21 40z" fill="#4a2e1c" opacity=".7"/>
+          <rect x="40" y="8" width="6" height="56" rx="3" fill="#16263B" transform="rotate(10 43 36)"/>
+          <ellipse cx="33" cy="58" rx="5" ry="4" fill="#fff" opacity=".18"/>
+          <ellipse cx="46" cy="80" rx="4" ry="3" fill="#fff" opacity=".14"/>
+        </svg></div>
+        <div class="nm2">Jetstream Cold Brew<span class="u"></span></div>
+        <div class="ds">Slow-steeped cold brew — smooth, bold and bright.</div>
+      </div>
+      <!-- Turbulence Mocha : iced mocha drizzle -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 80 120">
+          <ellipse cx="40" cy="114" rx="26" ry="4.5" fill="rgba(20,30,45,.12)"/>
+          <path d="M19 24h42l-4 84a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7L19 24z" fill="#b9d2e4" opacity=".45"/>
+          <path d="M21 42h38l-3.2 66a8 8 0 0 1-8 7H32.2a8 8 0 0 1-8-7L21 42z" fill="#43271A"/>
+          <path d="M21 42h38l-1.3 16H22.3L21 42z" fill="#7a5236"/>
+          <ellipse cx="40" cy="40" rx="19" ry="6" fill="#F0E2CB"/>
+          <path d="M28 38c3-5 9 3 12-2s9 4 12-1" stroke="#4a2c18" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="40" cy="34" r="3.5" fill="#9c2a35"/>
+        </svg></div>
+        <div class="nm2">Turbulence Mocha<span class="u"></span></div>
+        <div class="ds">Espresso mocha with an extra kick of dark chocolate.</div>
+      </div>
+    </div>
+
+    <!-- ============ CLOUD SERIES ============ -->
+    <div class="skypanel">
+      <div class="pc" style="width:130px;height:34px;top:60px;left:40px;opacity:.5"></div>
+      <div class="pc" style="width:90px;height:26px;bottom:30px;right:60px;opacity:.45"></div>
+      <div class="secbar">
+        <div class="pill"><span class="ic">☁</span><span class="nm">Cloud Series</span></div>
+        <span class="secsub">Non-Coffee &amp; Milky Drinks</span>
+        <span class="secline"></span>
+      </div>
+      <div class="row3">
+        <!-- Cloud Nine : premium chocolate -->
+        <div class="card">
+          <div class="art"><svg viewBox="0 0 80 120">
+            <ellipse cx="40" cy="114" rx="26" ry="4.5" fill="rgba(20,30,45,.14)"/>
+            <path d="M19 26h42l-4 82a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7L19 26z" fill="#cfe0ec" opacity=".5"/>
+            <path d="M21 44h38l-3.3 64a8 8 0 0 1-8 7H32.3a8 8 0 0 1-8-7L21 44z" fill="#4B2E1E"/>
+            <path d="M21 44h38l-1 14H22L21 44z" fill="#6f4628"/>
+            <ellipse cx="40" cy="42" rx="19" ry="6.5" fill="#EBD9BE"/>
+            <ellipse cx="40" cy="40" rx="14" ry="4.5" fill="#caa56e"/>
+            <path d="M30 40c3-4 8 2 10-1s8 3 10 0" stroke="#4B2E1E" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="34" cy="33" r="2.6" fill="#4B2E1E"/><circle cx="46" cy="34" r="2.2" fill="#4B2E1E"/>
+            <rect x="40" y="12" width="5" height="34" rx="2.5" fill="#fff" opacity=".9" transform="rotate(10 42 30)"/>
+          </svg></div>
+          <div class="nm2">Cloud Nine Latte<span class="u"></span></div>
+          <div class="ds">Premium chocolate — deep, velvety and indulgent.</div>
+        </div>
+        <!-- Sky Matcha -->
+        <div class="card">
+          <div class="art"><svg viewBox="0 0 80 120">
+            <ellipse cx="40" cy="114" rx="26" ry="4.5" fill="rgba(20,30,45,.14)"/>
+            <path d="M19 26h42l-4 82a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7L19 26z" fill="#cfe0ec" opacity=".5"/>
+            <path d="M21 44h38l-3.3 64a8 8 0 0 1-8 7H32.3a8 8 0 0 1-8-7L21 44z" fill="#7FA84E"/>
+            <path d="M21 44h38l-1 16H22L21 44z" fill="#A6C77A"/>
+            <ellipse cx="40" cy="42" rx="19" ry="6.5" fill="#CFE0AE"/>
+            <rect x="20" y="60" width="40" height="3" fill="#fff" opacity=".25"/>
+            <rect x="40" y="12" width="5" height="34" rx="2.5" fill="#16263B" transform="rotate(10 42 30)"/>
+            <ellipse cx="33" cy="58" rx="5" ry="4" fill="#fff" opacity=".25"/>
+          </svg></div>
+          <div class="nm2">Sky Matcha<span class="u"></span></div>
+          <div class="ds">Ceremonial matcha latte, soft and creamy.</div>
+        </div>
+        <!-- Sunset in Cabin : iced lemon tea -->
+        <div class="card">
+          <div class="art"><svg viewBox="0 0 80 120">
+            <ellipse cx="40" cy="114" rx="26" ry="4.5" fill="rgba(20,30,45,.14)"/>
+            <path d="M19 24h42l-4 84a8 8 0 0 1-8 7H31a8 8 0 0 1-8-7L19 24z" fill="#cfe0ec" opacity=".5"/>
+            <path d="M21 42h38l-3.3 66a8 8 0 0 1-8 7H32.3a8 8 0 0 1-8-7L21 42z" fill="#D98A2B"/>
+            <path d="M21 42h38l-2.4 40H23.4L21 42z" fill="#E7A94B"/>
+            <path d="M21 42h38l-1 16H22L21 42z" fill="#F1C877"/>
+            <g><rect x="26" y="50" width="11" height="11" rx="2" fill="#fff" opacity=".35" transform="rotate(18 31 55)"/>
+            <rect x="44" y="64" width="10" height="10" rx="2" fill="#fff" opacity=".3" transform="rotate(-12 49 69)"/></g>
+            <circle cx="60" cy="40" r="11" fill="#F6D34A"/><circle cx="60" cy="40" r="11" fill="none" stroke="#E0A92B" stroke-width="2"/>
+            <path d="M60 40L52 35M60 40l8-5M60 40v-9M60 40v9" stroke="#E0A92B" stroke-width="1"/>
+            <rect x="40" y="10" width="5" height="40" rx="2.5" fill="#16263B" transform="rotate(12 42 30)"/>
+          </svg></div>
+          <div class="nm2">Sunset in Cabin<span class="u"></span></div>
+          <div class="ds">Classic iced lemon tea — crisp and refreshing.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ HIGH ALTITUDE SPECIAL ============ -->
+    <div class="darkpanel">
+      <span class="star" style="top:20px;left:30%">✦</span>
+      <span class="star" style="top:50px;left:60%">✦</span>
+      <span class="star" style="top:30px;right:18%">✦</span>
+      <div class="secbar">
+        <div class="pill"><span class="ic">★</span><span class="nm">High Altitude Special</span></div>
+        <span class="secsub">Unique Drinks for Your Journey</span>
+        <span class="secline"></span>
+      </div>
+      <div class="row2">
+        <!-- Galaxy Coffee : layered wine-process -->
+        <div class="card">
+          <div class="art"><svg viewBox="0 0 80 120">
+            <ellipse cx="40" cy="114" rx="27" ry="5" fill="rgba(0,0,0,.3)"/>
+            <path d="M18 24h44l-4 84a8 8 0 0 1-8 7H30a8 8 0 0 1-8-7L18 24z" fill="#9fb8cc" opacity=".35"/>
+            <path d="M20 42h40l-3.4 66a8 8 0 0 1-8 7H31.4a8 8 0 0 1-8-7L20 42z" fill="#3C2A66"/>
+            <path d="M20 42h40l-1.6 28H21.6L20 42z" fill="#6E4AA8"/>
+            <path d="M21.4 70h37.2l-1.3 22H22.7L21.4 70z" fill="#B06AA0"/>
+            <path d="M22.7 92h34.6l-1 16a8 8 0 0 1-8 7H31.7a8 8 0 0 1-8-7l-1-16z" fill="#E08A86"/>
+            <ellipse cx="40" cy="42" rx="20" ry="6" fill="#D7C6EE"/>
+            <circle cx="33" cy="36" r="1.5" fill="#fff"/><circle cx="45" cy="38" r="1.2" fill="#fff"/><circle cx="40" cy="33" r="1" fill="#fff"/>
+            <circle cx="48" cy="33" r="2.4" fill="#E0C079"/>
+            <rect x="41" y="8" width="5" height="38" rx="2.5" fill="#E0C079" transform="rotate(10 43 28)"/>
+          </svg></div>
+          <div class="nm2">Galaxy Coffee<span class="u"></span></div>
+          <div class="ds">Wine-process single origin — fruity, fermented, layered.</div>
+          <span class="badge" style="color:#E0C079;border-color:#C7A24E">Reserve</span>
+        </div>
+        <!-- Rocket Brew : vietnamese w/ condensed milk -->
+        <div class="card">
+          <div class="art"><svg viewBox="0 0 80 120">
+            <ellipse cx="40" cy="114" rx="27" ry="5" fill="rgba(0,0,0,.3)"/>
+            <path d="M22 40h36v68a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V40z" fill="#9fb8cc" opacity=".3"/>
+            <path d="M24 46h32v60a7 7 0 0 1-7 7H31a7 7 0 0 1-7-7V46z" fill="#3A2114"/>
+            <path d="M24 86h32v20a7 7 0 0 1-7 7H31a7 7 0 0 1-7-7V86z" fill="#EFE3CB"/>
+            <path d="M24 80h32v10H24z" fill="#7a5638" opacity=".8"/>
+            <!-- phin filter on top -->
+            <path d="M28 30h24l-2 14H30l-2-14z" fill="#C9CDD2"/>
+            <rect x="27" y="27" width="26" height="4" rx="2" fill="#aeb4ba"/>
+            <rect x="38" y="18" width="4" height="10" fill="#aeb4ba"/>
+            <ellipse cx="40" cy="18" rx="5" ry="2.5" fill="#C9CDD2"/>
+          </svg></div>
+          <div class="nm2">Rocket Brew<span class="u"></span></div>
+          <div class="ds">Vietnamese-style brew, single origin over condensed milk.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ IN-FLIGHT MEAL ============ -->
+    <div class="secbar">
+      <div class="pill"><span class="ic">🍴</span><span class="nm">In-Flight Meal</span></div>
+      <span class="secsub">Hearty Bites for Your Journey</span>
+      <span class="secline"></span>
+    </div>
+    <div class="row4">
+      <!-- Captain's Fried Rice -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 120 100">
+          <ellipse cx="60" cy="78" rx="52" ry="14" fill="#E7EDF2"/>
+          <ellipse cx="60" cy="74" rx="52" ry="14" fill="#fff"/>
+          <ellipse cx="60" cy="72" rx="42" ry="11" fill="#E8C57A"/>
+          <ellipse cx="60" cy="70" rx="40" ry="10" fill="#F0D38C"/>
+          <circle cx="48" cy="68" r="3" fill="#C25B3A"/><circle cx="70" cy="71" r="2.6" fill="#4C8A3F"/>
+          <circle cx="60" cy="66" r="2.4" fill="#C25B3A"/><circle cx="54" cy="72" r="2.2" fill="#E0A92B"/>
+          <circle cx="66" cy="68" r="2.2" fill="#4C8A3F"/>
+          <path d="M44 62c4-3 10-3 14 0" stroke="#9c5a2c" stroke-width="1.6" fill="none"/>
+          <path d="M52 56l8 5 8-5" stroke="#E8B04A" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg></div>
+        <div class="nm2">Captain’s Fried Rice<span class="u"></span></div>
+        <div class="ds">Signature wok-fried rice, the crew’s first choice.</div>
+      </div>
+      <!-- Runway Fries -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 120 100">
+          <path d="M40 50h40l-6 40a6 6 0 0 1-6 5H52a6 6 0 0 1-6-5L40 50z" fill="#C0392B"/>
+          <path d="M44 54h32l-1 8H45l-1-8z" fill="#fff" opacity=".85"/>
+          <g fill="#F0C04A" stroke="#D9A22E" stroke-width="1">
+            <rect x="46" y="20" width="6" height="42" rx="2" transform="rotate(-10 49 40)"/>
+            <rect x="56" y="16" width="6" height="46" rx="2" transform="rotate(-2 59 40)"/>
+            <rect x="64" y="18" width="6" height="44" rx="2" transform="rotate(6 67 40)"/>
+            <rect x="52" y="22" width="6" height="40" rx="2" transform="rotate(2 55 40)"/>
+            <rect x="60" y="20" width="6" height="42" rx="2" transform="rotate(-6 63 40)"/>
+          </g>
+        </svg></div>
+        <div class="nm2">Runway Fries<span class="u"></span></div>
+        <div class="ds">Golden fries dusted with cheese and seasoning.</div>
+      </div>
+      <!-- Wings Platter -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 120 100">
+          <ellipse cx="60" cy="74" rx="50" ry="13" fill="#fff"/>
+          <ellipse cx="60" cy="71" rx="40" ry="10" fill="#EDE3D0"/>
+          <g fill="#B5651D" stroke="#8a4a14" stroke-width="1.2">
+            <path d="M40 64c-4-8 4-14 11-11 5 2 4 10-2 13-4 2-7 1-9-2z"/>
+            <path d="M62 66c-5-8 3-15 11-12 6 2 5 11-2 14-4 2-7 1-9-2z"/>
+            <path d="M50 58c-3-7 5-12 11-9 5 2 4 9-1 12-4 2-8 0-10-3z"/>
+          </g>
+          <ellipse cx="48" cy="60" rx="4" ry="2.5" fill="#fff" opacity=".25"/>
+          <circle cx="80" cy="62" r="2" fill="#C0392B"/><circle cx="44" cy="70" r="1.6" fill="#4C8A3F"/>
+        </svg></div>
+        <div class="nm2">Wings Platter<span class="u"></span></div>
+        <div class="ds">Spicy · BBQ · honey garlic.</div>
+      </div>
+      <!-- Flight Bites -->
+      <div class="card">
+        <div class="art"><svg viewBox="0 0 120 100">
+          <path d="M34 84c-6-30 86-30 80 0z" fill="#fff"/>
+          <path d="M38 80c-4-22 78-22 74 0z" fill="#EADFCB"/>
+          <g stroke="#b07b2a" stroke-width="1.2">
+            <rect x="46" y="52" width="16" height="13" rx="4" fill="#E3A648" transform="rotate(-8 54 58)"/>
+            <rect x="62" y="50" width="16" height="13" rx="4" fill="#E3A648" transform="rotate(6 70 56)"/>
+            <ellipse cx="58" cy="66" rx="9" ry="6" fill="#9c5a2c"/>
+            <ellipse cx="74" cy="66" rx="7" ry="5" fill="#E3A648"/>
+          </g>
+          <circle cx="50" cy="64" r="1.6" fill="#C0392B"/>
+        </svg></div>
+        <div class="nm2">Flight Bites<span class="u"></span></div>
+        <div class="ds">Nuggets, sausage and crisps to share.</div>
+      </div>
+    </div>
+
+    <!-- ============ BOARDING PASS + HOW TO ORDER ============ -->
+    <div class="midgrid">
+      <div class="pass">
+        <div class="m">
+          <div class="ttl">✈ Boarding Pass</div>
+          <div class="grid2">
+            <div><div class="pl">Flight</div><div class="pv">A12</div></div>
+            <div><div class="pl">Date</div><div class="pv">Everyday</div></div>
+            <div><div class="pl">Destination</div><div class="pv">Good Coffee · Great Mood</div></div>
+            <div><div class="pl">Gate</div><div class="pv">01A</div></div>
+          </div>
+          <div class="bc"></div>
+        </div>
+        <div class="stub">
+          <div><div class="pl">Seat</div><div class="seat">01A</div></div>
+          <div><div class="pl">Class</div><div class="pv">First</div></div>
+          <div class="pl" style="letter-spacing:.26em">ENJOY YOUR FLIGHT</div>
+        </div>
+      </div>
+      <div class="howto">
+        <h4><span class="ic">❖</span>How to Board</h4>
+        <div class="step"><span class="n">1</span><span class="x"><b>Choose your menu</b>Pick your order</span></div>
+        <div class="step"><span class="n">2</span><span class="x"><b>Choose your size</b>Economy · Business · First</span></div>
+        <div class="step"><span class="n">3</span><span class="x"><b>Order &amp; take a seat</b>Relax on board</span></div>
+        <div class="step"><span class="n">4</span><span class="x"><b>Enjoy your flight</b>Coffee, served</span></div>
+      </div>
+    </div>
+
+    <!-- ============ CABIN CLASS + PROMISE ============ -->
+    <div class="stripe">
+      <div class="sizes">
+        <h4><span class="ic">❖</span>Cabin Class · Size</h4>
+        <div class="scards">
+          <div class="sc"><svg viewBox="0 0 40 40" fill="none"><path d="M11 16h14l-1.6 16a4 4 0 0 1-4 3.6h-2.8a4 4 0 0 1-4-3.6L11 16z" fill="#1B2A40"/><path d="M25 19h4a5 5 0 0 1 0 10h-4" stroke="#1B2A40" stroke-width="3" fill="none"/></svg><div class="c">S</div><div class="l">Economy</div></div>
+          <div class="sc"><svg viewBox="0 0 40 40" fill="none"><path d="M9 14h18l-2 19a4.5 4.5 0 0 1-4.5 4h-5a4.5 4.5 0 0 1-4.5-4L9 14z" fill="#1B2A40"/><path d="M27 18h4.5a5.5 5.5 0 0 1 0 11H27" stroke="#1B2A40" stroke-width="3.4" fill="none"/></svg><div class="c">M</div><div class="l">Business</div></div>
+          <div class="sc"><svg viewBox="0 0 40 40" fill="none"><path d="M7 12h22l-2.4 22a5 5 0 0 1-5 4.5h-7.2a5 5 0 0 1-5-4.5L7 12z" fill="#1B2A40"/><path d="M29 17h5a6 6 0 0 1 0 12h-5" stroke="#1B2A40" stroke-width="3.8" fill="none"/></svg><div class="c">L</div><div class="l">First Class</div></div>
+        </div>
+      </div>
+      <div class="promisebx">
+        <h4><span class="ic">❖</span>Our Promise</h4>
+        <div class="p">“ Good coffee. Great atmosphere. Memories that take you higher. ”</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="footer">
+    <svg class="window" viewBox="0 0 150 200">
+      <rect x="6" y="6" width="138" height="188" rx="60" fill="#0c1622"/>
+      <rect x="16" y="16" width="118" height="168" rx="52" fill="url(#wsky)"/>
+      <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC9E6"/><stop offset="1" stop-color="#5C98C9"/></linearGradient></defs>
+      <ellipse cx="60" cy="80" rx="34" ry="10" fill="#fff" opacity=".7"/>
+      <ellipse cx="95" cy="120" rx="24" ry="8" fill="#fff" opacity=".6"/>
+      <path d="M30 150 l60 -14 26 8 -86 30z" fill="#cfd8df"/>
+      <rect x="20" y="20" width="110" height="160" rx="50" fill="none" stroke="#2a3c52" stroke-width="3"/>
+    </svg>
+    <div class="footcols">
+      <div class="fc"><div class="l">✦ Follow Us</div><div class="t"><b>@aviatocafe</b><br>#TakeYourCoffeeToNewHeights</div></div>
+      <div class="fc"><div class="l">✦ Wi-Fi On Board</div><div class="t"><b>Network</b> AVIATO-CAFFE<br><b>Password</b> coffeetakeoff</div></div>
+      <div class="fc"><div class="l">✦ Did You Know</div><div class="t">Pilots &amp; cabin crew skip coffee before a flight to keep their focus sharp.</div></div>
+    </div>
+    <div class="signoff">
+      <div class="b">Take Your Coffee to New Heights</div>
+      <div class="s">Aviato Café · Cruising Above the Clouds</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
